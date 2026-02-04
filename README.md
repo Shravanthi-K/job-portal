@@ -49,49 +49,72 @@ Employers can post jobs and manage applications, while job seekers can browse jo
 ---
 
 ## 📁 Project Structure
-job-portal/
-│
-├── backend/
-│ ├── models/
-│ ├── routes/
-│ ├── middleware/
-│ ├── controllers/
-│ ├── server.js
-│ └── package.json
-│
-├── frontend/
-│ ├── index.html
-│ ├── employer.html
-│ ├── post-job.html
-│ ├── my-applications.html
-│ ├── login.html
-│ ├── register.html
-│ ├── script.js
-│ └── style.css
-│
-└── README.md
 
----
+job-portal
+- backend
 
-🔗 API Endpoints
+ • models
+ 
+ • routes
+
+
+ • middleware
+ 
+ • controllers
+ 
+ • server.js
+ 
+ • package.json
+
+
+-frontend
+
+ • index.html
+ 
+ • employer.html
+
+ • post-job.html
+ 
+ • my-applications.html
+ 
+ • login.html
+ 
+ • register.html
+ 
+ • script.js
+ 
+ • style.css
+ 
+
+-README.md
+
+## 🔗 API Endpoints
 Auth
 Method	Endpoint	Description
+
 POST	/api/auth/register	Register user
+
 POST	/api/auth/login	Login user
+
 Jobs
 Method	Endpoint	Role
+
 GET	/api/jobs	Seeker
+
 POST	/api/jobs/create	Employer
+
 POST	/api/jobs/:jobId/apply	Seeker
+
 Applications
 Method	Endpoint	Role
-GET	/api/jobs/my-applications	Seeker
-GET	/api/jobs/applications	Employer
-PUT	/api/jobs/applications/:id/status	Employer
-📸 Screens (Optional)
-Add screenshots of your UI here for better presentation
 
-🎯 Learning Outcomes
+GET	/api/jobs/my-applications	Seeker
+
+GET	/api/jobs/applications	Employer
+
+PUT	/api/jobs/applications/:id/status	Employer
+
+## 🎯 Learning Outcomes
 Role-based authentication & authorization
 
 REST API design
@@ -104,8 +127,6 @@ Real-world application flow
 
 🙋‍♀️ Author
 Shravanthi K
-Final-year BE student | AIML
-GitHub: https://github.com/Shravanthi-K
 
 ⭐ If you like this project
 Give it a star ⭐ — it motivates me to build more!
