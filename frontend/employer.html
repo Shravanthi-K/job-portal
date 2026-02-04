@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Employer Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="nav-left">
+    <span class="logo">JobPortal</span>
+  </div>
+
+  <div class="nav-center">
+    <a href="employer.html" class="active">Applications</a>
+  </div>
+
+  <div class="nav-right">
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<h2>Employer Dashboard</h2>
+
+<!-- POST JOB BUTTON -->
+<div class="center" style="margin-bottom:20px;">
+  <button onclick="toggleJobForm()">+ Post New Job</button>
+</div>
+
+<!-- POST JOB FORM -->
+<div id="jobForm" class="login-box" style="display:none; margin-top:20px;">
+  <h2>Post New Job</h2>
+
+  <input type="text" id="jobTitle" placeholder="Job Title">
+  <input type="text" id="jobCompany" placeholder="Company">
+  <input type="text" id="jobLocation" placeholder="Location">
+  <input type="text" id="jobSalary" placeholder="Salary">
+
+  <textarea
+    id="jobDescription"
+    placeholder="Job Description"
+    style="width:100%;height:80px;margin-bottom:12px"
+  ></textarea>
+
+  <button onclick="createJobFromEmployer()">Post Job</button>
+  <p id="jobMsg"></p>
+</div>
+
+<!-- APPLICATIONS -->
+<div class="center" style="margin-top:20px;">
+  <button onclick="loadApplications()">View Applications</button>
+</div>
+
+<div id="applications"></div>
+
+<script src="script.js"></script>
+
+<script>

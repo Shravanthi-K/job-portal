@@ -1,0 +1,187 @@
+/* GLOBAL */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont,
+               "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f3f2ef;
+}
+
+h2 {
+  text-align: center;
+  margin: 24px 0;
+}
+
+/* NAVBAR */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  height: 56px;
+  padding: 0 24px;
+
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 600;
+  color: #0a66c2;
+}
+
+.nav-center {
+  display: flex;
+  gap: 26px;
+}
+
+.nav-center a {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  padding-bottom: 6px;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-center a:hover {
+  color: #0a66c2;
+}
+
+.nav-center a.active {
+  color: #0a66c2;
+  border-bottom: 2px solid #0a66c2;
+}
+
+.logout-btn {
+  background: transparent;
+  border: 1px solid #0a66c2;
+  color: #0a66c2;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background-color: #0a66c2;
+  color: white;
+}
+
+/* JOB CARDS */
+.job {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 16px auto;
+  max-width: 600px;
+}
+
+.job h3 {
+  margin: 0;
+}
+
+.job p {
+  margin: 6px 0;
+  color: #4b5563;
+}
+
+button {
+  margin-top: 10px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+button:not([disabled]) {
+  background-color: #0a66c2;
+  color: white;
+}
+
+button[disabled] {
+  background-color: #d1d5db;
+}
+
+button.accept {
+  background-color: #16a34a;
+}
+
+button.reject {
+  background-color: #dc2626;
+}
+
+/* CENTER */
+.center {
+  text-align: center;
+}
+
+/* =====================
+   LOGIN PAGE (FIXED)
+===================== */
+
+.login-box {
+  width: 360px;
+  margin: 120px auto;
+  background: #ffffff;
+  padding: 28px 26px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.login-box h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 20px;
+  color: #111827;
+}
+
+.login-box input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  outline: none;
+}
+
+.login-box input:focus {
+  border-color: #0a66c2;
+  box-shadow: 0 0 0 1px #0a66c2;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.login-box p {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #dc2626;
+}
+button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+/* Employer dashboard – center job name headings */
+.employer-job-title {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 24px 0 12px;
+  color: #111827; /* same black */
+}

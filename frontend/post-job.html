@@ -1,0 +1,52 @@
+async function loadApplications() {
+  if (localStorage.getItem("role") !== "employer") return;
+
+  const token = localStorage.getItem("token");
+  const div = document.getElementById("applications");
+  if (!div) return;
+
+  div.innerHTML = "Loading...";
+
+  const res = await fetch(API + "/api/jobs/applications", {
+    headers: { Authorization: "Bearer " + token }
+  });
+
+  const apps = await res.json();
+  div.innerHTML = "";
+
+  if (apps.length === 0) {
+    div.innerHTML = "<p>No applications yet</p>";
+    return;
+  }
+
+  // 🔹 Group applications by job
+  const grouped = {};
+  apps.forEach(app => {
+    const jobTitle = app.job?.title || "Unknown Job";
+    if (!grouped[jobTitle]) grouped[jobTitle] = [];
+    grouped[jobTitle].push(app);
+  });
+
+  // 🔹 Render grouped applications
+  Object.keys(grouped).forEach(jobTitle => {
+    div.innerHTML += `<h3 style="margin-top:20px">${jobTitle}</h3>`;
+
+    grouped[jobTitle].forEach(app => {
+      div.innerHTML += `
+        <div class="job">
+          <p><b>Applicant:</b> ${app.applicant.email}</p>
+          <p><b>Status:</b> ${app.status}</p>
+
+          ${
+            app.status === "pending"
+              ? `
+                <button onclick="updateStatus('${app._id}','accepted')">Accept</button>
+                <button onclick="updateStatus('${app._id}','rejected')">Reject</button>
+              `
+              : `<p><i>Decision made</i></p>`
+          }
+        </div>
+      `;
+    });
+  });
+}
